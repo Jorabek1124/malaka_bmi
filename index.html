@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA Algoritmi — Faktorizatsiya Metodikasi</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <span class="nav-cipher">01110010</span>
+      <span class="nav-title">RSA<span class="nav-accent">·</span>STUDY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active">Bosh sahifa</a></li>
+      <li><a href="pages/rsa-asoslar.html" class="nav-link">RSA Asoslari</a></li>
+      <li><a href="pages/faktorizatsiya.html" class="nav-link">Faktorizatsiya</a></li>
+      <li><a href="pages/pedagogika.html" class="nav-link">Pedagogika</a></li>
+      <li><a href="pages/interaktiv.html" class="nav-link">Interaktiv</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <canvas id="matrixCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">TATU · Kriptologiya · 2026</div>
+      <h1 class="hero-title">
+        <span class="hero-line1">RSA Algoritmini</span>
+        <span class="hero-line2">Buzish Jarayonida</span>
+        <em class="hero-line3">Faktorizatsiya Usullarini</em>
+        <span class="hero-line4">O'qitish Metodikasi</span>
+      </h1>
+      <p class="hero-author">Nurjanov Jo'rabek Shomuratovich · <span>Ilmiy rahbar: PhD U. R. Mardiyev</span></p>
+      <div class="hero-cta">
+        <a href="pages/rsa-asoslar.html" class="btn btn-primary">Boshlash <span>→</span></a>
+        <a href="pages/interaktiv.html" class="btn btn-ghost">Interaktiv demo</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator"></div>
+      <span>Pastga aylantiring</span>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card" data-val="7">
+          <div class="stat-number">
+            <span class="count" data-target="7">0</span>
+          </div>
+          <div class="stat-label">Faktorizatsiya usuli</div>
+        </div>
+        <div class="stat-card" data-val="2048">
+          <div class="stat-number">
+            <span class="count" data-target="2048">0</span>
+            <span class="stat-unit">bit</span>
+          </div>
+          <div class="stat-label">Zamonaviy RSA kaliti</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="count" data-target="1977">0</span>
+          </div>
+          <div class="stat-label">Algoritm yaratilgan yil</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="count" data-target="156">0</span>
+            <span class="stat-unit">%</span>
+          </div>
+          <div class="stat-label">Cohen's d ta'sir darajasi (×100)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview Cards -->
+  <section class="overview">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">BITIRUV ISHI TARKIBI</span>
+        <h2 class="section-title">Loyiha Haqida</h2>
+      </div>
+      <div class="cards-grid">
+        <a href="pages/rsa-asoslar.html" class="card card-dark">
+          <div class="card-icon">🔐</div>
+          <h3 class="card-title">RSA Matematik Asoslari</h3>
+          <p class="card-desc">Sonlar nazariyasi, Eyler funksiyasi, kalit yaratish, shifrlash va deshifrlash jarayonlari batafsil</p>
+          <div class="card-meta">I BOB, 1.1-paragraf</div>
+          <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/faktorizatsiya.html" class="card card-accent">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Faktorizatsiya Usullari</h3>
+          <p class="card-desc">Trial Division, Fermat, Pollard ρ, ECM, GNFS, Shor algoritmi — tasnif va interaktiv misollar</p>
+          <div class="card-meta">I BOB, 1.2-paragraf</div>
+          <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/pedagogika.html" class="card card-light">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">Pedagogik Metodika</h3>
+          <p class="card-desc">PBL, Flipped Classroom va loyiha metodi — kriptografiyani o'qitishda zamonaviy yondashuvlar</p>
+          <div class="card-meta">I-II BOB, 1.3, 2.1, 2.2-paragraf</div>
+          <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/interaktiv.html" class="card card-code">
+          <div class="card-icon">⚙️</div>
+          <h3 class="card-title">Interaktiv Kalkulyator</h3>
+          <p class="card-desc">RSA kaliti yaratish, shifrlash va faktorizatsiya algoritmlarini real vaqtda sinab ko'ring</p>
+          <div class="card-meta">Amaliy demo</div>
+          <span class="card-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">RSA TARIXI</span>
+        <h2 class="section-title">Kriptografiya Yilnomasi</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1977</div>
+          <div class="tl-content">
+            <h4>RSA ixtiro qilinadi</h4>
+            <p>Rivest, Shamir va Adleman tomonidan ochiq kalitli kriptografiya tizimi yaratildi</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1975</div>
+          <div class="tl-content">
+            <h4>Pollard ρ usuli</h4>
+            <p>John Pollard tasodifiy yurish yordamida faktorizatsiya algoritmini taklif qildi</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1987</div>
+          <div class="tl-content">
+            <h4>Elliptik Egri (ECM)</h4>
+            <p>Hendrik Lenstra elliptik egri chiziqlar yordamida yangi usulni ishlab chiqdi</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1994</div>
+          <div class="tl-content">
+            <h4>Shor algoritmi</h4>
+            <p>Peter Shor kvant kompyuteri uchun polinomial faktorizatsiya algoritmini yaratdi</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-content">
+            <h4>Post-kvant kriptografiya</h4>
+            <p>NIST CRYSTALS-Kyber va CRYSTALS-Dilithium algoritmlarini rasman tasdiqladi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formula Showcase -->
+  <section class="formulas">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">ASOSIY FORMULALAR</span>
+        <h2 class="section-title">RSA Matematik Yuragi</h2>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-label">Shifrlash</div>
+          <div class="formula-eq">C = M<sup>e</sup> (mod n)</div>
+          <div class="formula-desc">M — ochiq xabar, e — ochiq ko'rsatkich, n — RSA moduli</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">Deshifrlash</div>
+          <div class="formula-eq">M = C<sup>d</sup> (mod n)</div>
+          <div class="formula-desc">C — shifrlangan xabar, d — maxfiy ko'rsatkich</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">Eyler Funksiyasi</div>
+          <div class="formula-eq">φ(n) = (p−1)(q−1)</div>
+          <div class="formula-desc">p va q — katta tub sonlar, n = p × q</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">Pollard ρ Murakkablik</div>
+          <div class="formula-eq">T(n) = O(n<sup>1/4</sup>)</div>
+          <div class="formula-desc">n ning eng kichik tub bo'luvchisi uchun samarali</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">RSA<span>·</span>STUDY</div>
+          <p>TATU huzuridagi Pedagog Kadrlarni Qayta Tayyorlash va Malaka Oshirish Tarmoq Markazi</p>
+          <p class="footer-year">Toshkent — 2026</p>
+        </div>
+        <div class="footer-links">
+          <h5>Sahifalar</h5>
+          <ul>
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="pages/rsa-asoslar.html">RSA Asoslari</a></li>
+            <li><a href="pages/faktorizatsiya.html">Faktorizatsiya</a></li>
+            <li><a href="pages/pedagogika.html">Pedagogika</a></li>
+            <li><a href="pages/interaktiv.html">Interaktiv demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-info">
+          <h5>Loyiha Ma'lumotlari</h5>
+          <p><strong>Muallif:</strong> Nurjanov Jo'rabek Shomuratovich</p>
+          <p><strong>Yo'nalish:</strong> Kriptologiya</p>
+          <p><strong>Ilmiy rahbar:</strong> PhD U. R. Mardiyev</p>
+          <p><strong>Bitiruv ishi mavzusi:</strong><br>RSA algoritmini buzish jarayonida faktorizatsiya usullarini o'rganish metodikasi</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RSA Study · Bitiruv ishi loyihasi</span>
+        <span class="footer-cipher">/* Faktorizatsiya = Xavfsizlik kaliti */</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/matrix.js"></script>
+</body>
+</html>

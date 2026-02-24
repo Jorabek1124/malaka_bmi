@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA Asoslari — RSA Study</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <span class="nav-cipher">01110010</span>
+      <span class="nav-title">RSA<span class="nav-accent">·</span>STUDY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+      <li><a href="rsa-asoslar.html" class="nav-link active">RSA Asoslari</a></li>
+      <li><a href="faktorizatsiya.html" class="nav-link">Faktorizatsiya</a></li>
+      <li><a href="pedagogika.html" class="nav-link">Pedagogika</a></li>
+      <li><a href="interaktiv.html" class="nav-link">Interaktiv</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb"><a href="../index.html">Bosh sahifa</a> / RSA Asoslari</div>
+      <h1 class="page-title">RSA Kriptografik<br>Algoritmning Matematik Asoslari</h1>
+      <p class="page-subtitle">Sonlar nazariyasi, Eyler funksiyasi, kalit yaratish va RSA ning xavfsizlik tamoyillari</p>
+    </div>
+  </section>
+
+  <!-- 1. Tarix -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">RSA Tarixi va Asoschilar</h2>
+      <p class="prose">RSA algoritmi 1977-yilda <strong>Ron Rivest</strong>, <strong>Adi Shamir</strong> va <strong>Leonard Adleman</strong> tomonidan ishlab chiqilgan. Algoritm nomi ularning familiyalari bosh harflaridan iborat. RSA asimmetrik kriptografiya sinfiga mansub bo'lib, ochiq kalit va maxfiy kalit juftligidan foydalanadi.</p>
+
+      <div class="info-grid" style="margin-top:2rem">
+        <div class="info-card">
+          <h4>🔑 Ochiq kalit (n, e)</h4>
+          <p>Ma'lumotni shifrlash uchun ishlatiladi. Hamma ko'rishi mumkin — maxfiy emas.</p>
+        </div>
+        <div class="info-card">
+          <h4>🗝️ Maxfiy kalit (n, d)</h4>
+          <p>Faqat egasida saqlanadi. Ma'lumotni deshifrlash yoki imzolash uchun kerak.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:2rem">
+        <strong>RSA xavfsizligi tamoyili:</strong> Katta sonlarni (n ≥ 2048 bit) tub ko'paytuvchilariga ajratish — faktorizatsiya muammosi — hozirgi klassik kompyuterlar uchun amaliy jihatdan imkonsiz.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Matematik asoslar -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Sonlar Nazariyasining Asosiy Tushunchalari</h2>
+
+      <div class="def-box">
+        <div class="def-number">TA'RIF 1</div>
+        <div class="def-title">Tub son</div>
+        <div class="def-text">Faqat 1 va o'ziga bo'linadigan 1 dan katta natural son. Masalan: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29...</div>
+      </div>
+
+      <div class="def-box">
+        <div class="def-number">TA'RIF 2</div>
+        <div class="def-title">Kongruensiya (modul bo'yicha qoldiq)</div>
+        <div class="def-text">a ≡ b (mod n) yozuvi a va b sonlarni n ga bo'lgandagi qoldiqlar tengligini bildiradi. Masalan: 17 ≡ 2 (mod 5), chunki 17 = 3×5 + 2.</div>
+      </div>
+
+      <div class="def-box">
+        <div class="def-number">TA'RIF 3</div>
+        <div class="def-title">Eyler φ-funksiyasi</div>
+        <div class="def-text">n natural son uchun φ(n) qiymati 1 dan n gacha bo'lgan n bilan o'zaro tub sonlar soniga teng. RSA uchun asosiy xossa: n = p×q bo'lsa, φ(n) = (p−1)(q−1).</div>
+      </div>
+
+      <h3 class="content-h3">Eyler Teoremasi</h3>
+      <div class="highlight-box">
+        Agar EKUB(a, n) = 1 bo'lsa: <strong>a<sup>φ(n)</sup> ≡ 1 (mod n)</strong><br>
+        Bu formula RSA ning deshifrlash to'g'riligini asoslaydi.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Kalit yaratish -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">RSA Kalit Yaratish Jarayoni</h2>
+
+      <ol class="algo-steps">
+        <li><strong>p va q tanlash:</strong> Ikki xil yirik tub son p va q tanlanadi (p ≠ q). Hozirda har biri kamida 1024 bit uzunlikda bo'lishi tavsiya etiladi.</li>
+        <li><strong>n = p × q:</strong> RSA modulini hisoblash. n ochiq kalitning bir qismi.</li>
+        <li><strong>φ(n) hisoblash:</strong> φ(n) = (p−1)(q−1). Bu qiymat maxfiy saqlanishi shart.</li>
+        <li><strong>e tanlash:</strong> 1 &lt; e &lt; φ(n) va EKUB(e, φ(n)) = 1 shartlarni qanoatlantiradigan e ochiq ko'rsatkich tanlanadi. Ko'pincha e = 65537 ishlatiladi.</li>
+        <li><strong>d hisoblash:</strong> Kengaytirilgan Evklid algoritmi yordamida d = e⁻¹ (mod φ(n)) — maxfiy ko'rsatkich topiladi.</li>
+        <li><strong>Natija:</strong> Ochiq kalit (n, e) · Maxfiy kalit (n, d)</li>
+      </ol>
+
+      <h3 class="content-h3">Misol (Kichik Sonlar bilan)</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Qadam</th><th>Hisob</th><th>Natija</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>p va q tanlash</td><td>Kichik tub sonlar</td><td class="code">p = 61, q = 53</td></tr>
+          <tr><td>n hisoblash</td><td>n = p × q</td><td class="code">n = 3233</td></tr>
+          <tr><td>φ(n) hisoblash</td><td>φ = (61−1)(53−1)</td><td class="code">φ = 3120</td></tr>
+          <tr><td>e tanlash</td><td>EKUB(17, 3120) = 1 ✓</td><td class="code">e = 17</td></tr>
+          <tr><td>d hisoblash</td><td>17⁻¹ mod 3120</td><td class="code">d = 2753</td></tr>
+          <tr><td>Ochiq kalit</td><td>—</td><td class="code">(3233, 17)</td></tr>
+          <tr><td>Maxfiy kalit</td><td>—</td><td class="code">(3233, 2753)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Shifrlash/deshifrlash -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Shifrlash va Deshifrlash</h2>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Shifrlash</h4>
+          <div class="formula-eq" style="font-family:'Space Mono',monospace;font-size:1.2rem;color:#00e5ff;background:rgba(0,229,255,0.05);padding:0.8rem;border-radius:6px;margin:0.8rem 0">C = M<sup>e</sup> (mod n)</div>
+          <p>M — ochiq xabar (0 ≤ M &lt; n)<br>e, n — ochiq kalit</p>
+        </div>
+        <div class="info-card">
+          <h4>Deshifrlash</h4>
+          <div class="formula-eq" style="font-family:'Space Mono',monospace;font-size:1.2rem;color:#7c3aed;background:rgba(124,58,237,0.08);padding:0.8rem;border-radius:6px;margin:0.8rem 0">M = C<sup>d</sup> (mod n)</div>
+          <p>C — shifrlangan xabar<br>d, n — maxfiy kalit</p>
+        </div>
+      </div>
+
+      <h3 class="content-h3">Misol: M = 65 xabarini shifrlash (ochiq kalit: 3233, 17)</h3>
+      <p class="prose">C = 65<sup>17</sup> (mod 3233). Tez darajaga ko'tarish usuli yordamida: <strong>C = 2790</strong></p>
+      <p class="prose" style="margin-top:0.5rem">Deshifrlash: M = 2790<sup>2753</sup> (mod 3233) = <strong>65 ✓</strong></p>
+
+      <h3 class="content-h3">Xavfsizlik Shartlari</h3>
+      <ul style="list-style:none;display:grid;gap:0.8rem;margin-top:1rem">
+        <li style="display:flex;gap:0.8rem;align-items:flex-start">
+          <span style="color:#00e5ff;font-size:1.1rem">✓</span>
+          <span style="color:#8b97a4;font-size:0.9rem">p va q ning uzunligi kamida 1024 bit (hozir 2048 yoki 4096 tavsiya etiladi)</span>
+        </li>
+        <li style="display:flex;gap:0.8rem;align-items:flex-start">
+          <span style="color:#00e5ff;font-size:1.1rem">✓</span>
+          <span style="color:#8b97a4;font-size:0.9rem">|p − q| katta bo'lishi shart — Fermat hujumidan himoya</span>
+        </li>
+        <li style="display:flex;gap:0.8rem;align-items:flex-start">
+          <span style="color:#00e5ff;font-size:1.1rem">✓</span>
+          <span style="color:#8b97a4;font-size:0.9rem">Har bir shifrlash uchun OAEP kabi to'ldiruvchi ishlatilishi shart</span>
+        </li>
+        <li style="display:flex;gap:0.8rem;align-items:flex-start">
+          <span style="color:#f59e0b;font-size:1.1rem">⚠</span>
+          <span style="color:#8b97a4;font-size:0.9rem">e = 3 kabi juda kichik ochiq ko'rsatkich xavfli bo'lishi mumkin</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Tez darajaga -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Tez Darajaga Ko'tarish (Square-and-Multiply)</h2>
+      <p class="prose">Yirik e uchun M<sup>e</sup> (mod n) ni hisoblash uchun oddiy usul samarali emas. Square-and-Multiply algoritmi O(log e) ta ko'paytirish bilan ishlaydi.</p>
+
+      <div class="code-block" data-lang="Python">
+<pre><span class="kw">def</span> <span class="fn">power_mod</span>(<span class="var">base</span>, <span class="var">exp</span>, <span class="var">mod</span>):
+    <span class="cm"># Tez darajaga ko'tarish O(log exp)</span>
+    <span class="var">result</span> = <span class="num">1</span>
+    <span class="var">base</span> = <span class="var">base</span> % <span class="var">mod</span>
+    <span class="kw">while</span> <span class="var">exp</span> > <span class="num">0</span>:
+        <span class="kw">if</span> <span class="var">exp</span> % <span class="num">2</span> == <span class="num">1</span>:
+            <span class="var">result</span> = (<span class="var">result</span> * <span class="var">base</span>) % <span class="var">mod</span>
+        <span class="var">exp</span> = <span class="var">exp</span> >> <span class="num">1</span>
+        <span class="var">base</span> = (<span class="var">base</span> * <span class="var">base</span>) % <span class="var">mod</span>
+    <span class="kw">return</span> <span class="var">result</span></pre>
+      </div>
+
+      <p class="prose">Keyingi sahifada RSA xavfsizligini buzish uchun ishlatiladigan faktorizatsiya usullarini ko'rib chiqamiz.</p>
+      <div style="margin-top:2rem">
+        <a href="faktorizatsiya.html" class="btn btn-primary">Faktorizatsiya usullari →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 RSA Study · Bitiruv ishi loyihasi · Nurjanov J.Sh.</span>
+        <a href="../index.html" style="color:#00e5ff;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.8rem">← Bosh sahifaga</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

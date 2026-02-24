@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faktorizatsiya Usullari — RSA Study</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <span class="nav-cipher">01110010</span>
+      <span class="nav-title">RSA<span class="nav-accent">·</span>STUDY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+      <li><a href="rsa-asoslar.html" class="nav-link">RSA Asoslari</a></li>
+      <li><a href="faktorizatsiya.html" class="nav-link active">Faktorizatsiya</a></li>
+      <li><a href="pedagogika.html" class="nav-link">Pedagogika</a></li>
+      <li><a href="interaktiv.html" class="nav-link">Interaktiv</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb"><a href="../index.html">Bosh sahifa</a> / Faktorizatsiya</div>
+      <h1 class="page-title">Faktorizatsiya Usullari<br>va Ularning Tasnifi</h1>
+      <p class="page-subtitle">Trial Division dan Shor algoritmi gacha — 7 ta usulning matematik asosi, murakkablik tahlili va misollar</p>
+    </div>
+  </section>
+
+  <!-- Tasnif jadvali -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Usullar Qiyosiy Tahlili</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Usul</th><th>Murakkablik</th><th>Eng yaxshi holat</th><th>O'quv qiymati</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Trial Division</strong></td>
+            <td class="code">O(√n)</td>
+            <td>p kichik bo'lganda</td>
+            <td><span style="color:#00e5ff">★★★</span> Yuqori</td>
+          </tr>
+          <tr>
+            <td><strong>Fermat</strong></td>
+            <td class="code">O((p−q)²/8n)</td>
+            <td>p ≈ q bo'lganda</td>
+            <td><span style="color:#00e5ff">★★★</span> Yuqori</td>
+          </tr>
+          <tr>
+            <td><strong>Pollard ρ</strong></td>
+            <td class="code">O(n¹/⁴)</td>
+            <td>Kichik p uchun</td>
+            <td><span style="color:#00e5ff">★★★</span> Yuqori</td>
+          </tr>
+          <tr>
+            <td><strong>Pollard p−1</strong></td>
+            <td class="code">O(B log B log² n)</td>
+            <td>p−1 silliq bo'lganda</td>
+            <td><span style="color:#7c3aed">★★☆</span> O'rta</td>
+          </tr>
+          <tr>
+            <td><strong>ECM</strong></td>
+            <td class="code">O(e^√(2 ln p ln ln p))</td>
+            <td>O'rtacha p uchun</td>
+            <td><span style="color:#7c3aed">★★☆</span> O'rta</td>
+          </tr>
+          <tr>
+            <td><strong>GNFS</strong></td>
+            <td class="code">L_n[1/3, (64/9)^(1/3)]</td>
+            <td>Yirik n uchun</td>
+            <td><span style="color:#f59e0b">★☆☆</span> Murakkab</td>
+          </tr>
+          <tr>
+            <td><strong>Shor (kvant)</strong></td>
+            <td class="code">O((log n)³)</td>
+            <td>Kvant kompyuter</td>
+            <td><span style="color:#7c3aed">★★☆</span> O'rta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Trial Division -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">1. Trial Division (Sinab Ko'rish Bo'lish)</h2>
+      <p class="prose">Eng sodda usul. n sonni ketma-ket barcha tub sonlarga bo'lib tekshiriladi. Murakkablik: <strong>O(√n)</strong></p>
+
+      <h3 class="content-h3">Algoritm</h3>
+      <ol class="algo-steps">
+        <li>d = 2 dan boshlab, d ≤ √n bo'lguncha davom et</li>
+        <li>Agar n mod d = 0 bo'lsa: d — tub bo'luvchi; n = n/d bilan davom et</li>
+        <li>Aks holda d ni oshir (d=2 dan keyin faqat toq sonlar)</li>
+        <li>Agar tsikl tugagach n > 1 bo'lsa, n o'zi tub son</li>
+      </ol>
+
+      <h3 class="content-h3">Misol: n = 1189</h3>
+      <table class="data-table">
+        <thead><tr><th>d</th><th>n mod d</th><th>Natija</th></tr></thead>
+        <tbody>
+          <tr><td class="code">2</td><td>1</td><td>Bo'linmaydi</td></tr>
+          <tr><td class="code">3</td><td>1</td><td>Bo'linmaydi</td></tr>
+          <tr><td class="code">29</td><td>0</td><td>p₁ = 29 topildi!</td></tr>
+          <tr><td class="code">1189/29 = 41</td><td>—</td><td>41 tub son ✓</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box">Natija: <strong>1189 = 29 × 41</strong></div>
+    </div>
+  </section>
+
+  <!-- Fermat -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">2. Fermat Usuli</h2>
+      <p class="prose">Per de Fermat (1643) taklifi. <strong>n = a² − b² = (a+b)(a−b)</strong> algebraik tengsamaga asoslanadi. p ≈ q bo'lganda juda samarali.</p>
+
+      <div class="def-box">
+        <div class="def-number">MATEMATIK ASOS</div>
+        <div class="def-title">n = p × q uchun:</div>
+        <div class="def-text">a = (p+q)/2, b = (p−q)/2 qo'ysak: n = a² − b²<br>
+        Shunda a ≥ √n va b = √(a² − n) butun son bo'lishi kerak.</div>
+      </div>
+
+      <h3 class="content-h3">Misol: n = 5959</h3>
+      <table class="data-table">
+        <thead><tr><th>a</th><th>b² = a² − n</th><th>b</th><th>To'liq kvadrat?</th></tr></thead>
+        <tbody>
+          <tr><td class="code">78</td><td>6084−5959 = 125</td><td>11.18...</td><td>Yo'q</td></tr>
+          <tr><td class="code">79</td><td>6241−5959 = 282</td><td>16.79...</td><td>Yo'q</td></tr>
+          <tr><td class="code" style="color:#00e5ff">80</td><td>6400−5959 = 441</td><td style="color:#00e5ff">21</td><td style="color:#00e5ff">Ha! 21² = 441</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box">n = (80−21)(80+21) = <strong>59 × 101</strong> ✓</div>
+
+      <div class="highlight-box warning">
+        <strong>⚠ RSA tahdidi:</strong> Agar p va q yaqin bo'lsa (|p−q| kichik), Fermat usuli juda tez ishlaydi. Shuning uchun RSA da p va q bir-biridan uzoq bo'lishi shart.
+      </div>
+    </div>
+  </section>
+
+  <!-- Pollard rho -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">3. Pollard ρ (Ro) Usuli</h2>
+      <p class="prose">John Pollard (1975). Tasodifiy yurish va Floyd tsikl aniqlash algoritmiga asoslanadi. Murakkablik: <strong>O(n¹/⁴)</strong></p>
+
+      <div class="def-box">
+        <div class="def-number">MATEMATIK ASOS</div>
+        <div class="def-title">f(x) = x² + c (mod n) funksiyasi bilan ketma-ketlik:</div>
+        <div class="def-text">Birthday Paradox asosida: ~O(√p) qadamdan keyin xᵢ ≡ xⱼ (mod p) bo'ladi.<br>
+        Shunda d = EKUB(|xᵢ − xⱼ|, n) > 1 — bu n ning bo'luvchisi!</div>
+      </div>
+
+      <h3 class="content-h3">Misol: n = 8051, f(x) = x² + 1 (mod 8051), x₀ = 2</h3>
+      <table class="data-table">
+        <thead><tr><th>Qadam</th><th>x (bir qadam)</th><th>y (ikki qadam)</th><th>d = EKUB(|x−y|, n)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="code">5</td><td class="code">26</td><td class="code">EKUB(21, 8051) = 1</td></tr>
+          <tr><td>2</td><td class="code">26</td><td class="code">7474</td><td class="code">EKUB(7448, 8051) = 1</td></tr>
+          <tr><td style="color:#00e5ff">3</td><td class="code">677</td><td class="code">2707</td><td class="code" style="color:#00e5ff">EKUB(2030, 8051) = <strong>97</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box">Natija: <strong>8051 = 83 × 97</strong> ✓</div>
+
+      <div class="code-block" data-lang="Python">
+<pre><span class="kw">import</span> math
+
+<span class="kw">def</span> <span class="fn">pollard_rho</span>(<span class="var">n</span>):
+    <span class="kw">if</span> <span class="var">n</span> % <span class="num">2</span> == <span class="num">0</span>: <span class="kw">return</span> <span class="num">2</span>
+    <span class="var">x</span>, <span class="var">y</span>, <span class="var">d</span> = <span class="num">2</span>, <span class="num">2</span>, <span class="num">1</span>
+    <span class="var">f</span> = <span class="kw">lambda</span> <span class="var">x</span>: (<span class="var">x</span>*<span class="var">x</span> + <span class="num">1</span>) % <span class="var">n</span>
+    <span class="kw">while</span> <span class="var">d</span> == <span class="num">1</span>:
+        <span class="var">x</span> = <span class="fn">f</span>(<span class="var">x</span>)
+        <span class="var">y</span> = <span class="fn">f</span>(<span class="fn">f</span>(<span class="var">y</span>))
+        <span class="var">d</span> = math.<span class="fn">gcd</span>(<span class="fn">abs</span>(<span class="var">x</span> - <span class="var">y</span>), <span class="var">n</span>)
+    <span class="kw">return</span> <span class="var">d</span> <span class="kw">if</span> <span class="var">d</span> != <span class="var">n</span> <span class="kw">else</span> <span class="kw">None</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Murakkablik solishtirish -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Usullar Murakkablik Diagrammasi</h2>
+      <div class="complexity-chart" id="complexityChart">
+        <canvas id="complexCanvas" width="800" height="320" style="max-width:100%"></canvas>
+      </div>
+
+      <h3 class="content-h3">Kalit Uzunligi va Faktorizatsiya Vaqti</h3>
+      <table class="data-table">
+        <thead><tr><th>Kalit (bit)</th><th>n taxminiy o'lchami</th><th>Pollard ρ vaqti</th><th>GNFS vaqti</th></tr></thead>
+        <tbody>
+          <tr><td>512</td><td>~10¹⁵⁴</td><td>Bir necha soat</td><td>Bir necha kun</td></tr>
+          <tr><td>768</td><td>~10²³¹</td><td>Yillar</td><td>2009-yilda buzildi</td></tr>
+          <tr><td>1024</td><td>~10³⁰⁸</td><td>Amaliy emas</td><td>~10⁶ yil</td></tr>
+          <tr><td style="color:#00e5ff">2048</td><td>~10⁶¹⁷</td><td style="color:#00e5ff">Amaliy jihatdan mumkin emas</td><td style="color:#00e5ff">Amaliy jihatdan mumkin emas</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:2rem">
+        <a href="pedagogika.html" class="btn btn-primary">Pedagogik Metodika →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 RSA Study · Bitiruv ishi loyihasi · Nurjanov J.Sh.</span>
+        <a href="../index.html" style="color:#00e5ff;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.8rem">← Bosh sahifaga</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Simple complexity bar chart
+    const canvas = document.getElementById('complexCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const methods = [
+        { name: 'Trial Div', complexity: 0.95, color: '#00e5ff' },
+        { name: 'Fermat', complexity: 0.8, color: '#33ecff' },
+        { name: 'Pollard ρ', complexity: 0.65, color: '#7c3aed' },
+        { name: 'Pollard p-1', complexity: 0.55, color: '#9d5de8' },
+        { name: 'ECM', complexity: 0.42, color: '#f59e0b' },
+        { name: 'QS', complexity: 0.3, color: '#ef4444' },
+        { name: 'GNFS', complexity: 0.15, color: '#dc2626' },
+      ];
+
+      ctx.fillStyle = '#111518';
+      ctx.fillRect(0, 0, W, H);
+
+      const barW = (W - 80) / methods.length - 12;
+      methods.forEach((m, i) => {
+        const x = 40 + i * ((W - 80) / methods.length);
+        const barH = (H - 100) * m.complexity;
+        const y = H - 60 - barH;
+
+        const grad = ctx.createLinearGradient(0, y, 0, H - 60);
+        grad.addColorStop(0, m.color);
+        grad.addColorStop(1, m.color + '33');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, barW, barH);
+
+        ctx.fillStyle = '#8b97a4';
+        ctx.font = '11px Space Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(m.name, x + barW / 2, H - 15);
+
+        const label = m.complexity > 0.7 ? 'Sekin' : m.complexity > 0.4 ? 'O\'rta' : 'Tez';
+        ctx.fillStyle = m.color;
+        ctx.fillText(label, x + barW / 2, y - 8);
+      });
+
+      ctx.fillStyle = '#4d5a66';
+      ctx.font = '10px Space Mono, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('← Tez (kichik n uchun ham ishlaydi)', 40, 25);
+      ctx.textAlign = 'right';
+      ctx.fillText('Sekin (katta n uchun zarur) →', W - 40, 25);
+    }
+  </script>
+</body>
+</html>

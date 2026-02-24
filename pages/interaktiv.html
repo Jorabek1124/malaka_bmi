@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktiv RSA Kalkulyator — RSA Study</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    .calc-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text3);
+      letter-spacing: 0.1em;
+    }
+
+    .form-group input, .form-group select {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group select option { background: var(--bg); }
+
+    .calc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.7em 1.5em;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--trans);
+      margin-top: 0.5rem;
+    }
+
+    .calc-btn:hover {
+      background: #33ecff;
+      transform: translateY(-1px);
+    }
+
+    .calc-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.3);
+    }
+
+    .calc-btn.secondary:hover {
+      background: rgba(0,229,255,0.1);
+    }
+
+    .result-panel {
+      background: var(--bg);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      min-height: 80px;
+      display: none;
+    }
+
+    .result-panel.active { display: block; }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.875rem;
+    }
+
+    .result-line:last-child { border-bottom: none; }
+
+    .result-line .key {
+      color: var(--text2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .result-line .val {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      word-break: break-all;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .step-log {
+      margin-top: 1rem;
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .step-log .step {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text2);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .step-log .step span { color: var(--accent); }
+
+    .tab-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.5em 1.2em;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text2);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--trans);
+    }
+
+    .tab-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,229,255,0.05);
+    }
+
+    .calc-section { display: none; }
+    .calc-section.active { display: block; }
+
+    .error-msg {
+      color: #ef4444;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <span class="nav-cipher">01110010</span>
+      <span class="nav-title">RSA<span class="nav-accent">·</span>STUDY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+      <li><a href="rsa-asoslar.html" class="nav-link">RSA Asoslari</a></li>
+      <li><a href="faktorizatsiya.html" class="nav-link">Faktorizatsiya</a></li>
+      <li><a href="pedagogika.html" class="nav-link">Pedagogika</a></li>
+      <li><a href="interaktiv.html" class="nav-link active">Interaktiv</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb"><a href="../index.html">Bosh sahifa</a> / Interaktiv Demo</div>
+      <h1 class="page-title">Interaktiv RSA<br>Kalkulyator</h1>
+      <p class="page-subtitle">Kalit yaratish, shifrlash, deshifrlash va faktorizatsiya algoritmlarini real vaqtda sinab ko'ring</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchCalc('keygen')">🔑 Kalit Yaratish</button>
+        <button class="tab-btn" onclick="switchCalc('encrypt')">🔐 Shifrlash</button>
+        <button class="tab-btn" onclick="switchCalc('factor')">⚡ Faktorizatsiya</button>
+        <button class="tab-btn" onclick="switchCalc('math')">🧮 Matematik Amallar</button>
+      </div>
+
+      <!-- KEYGEN -->
+      <div class="calc-section active" id="sec-keygen">
+        <div class="calc-card">
+          <h3>RSA Kalit Yaratish</h3>
+          <p style="font-size:0.875rem;color:var(--text2);margin-bottom:1.5rem">Ikkita tub son p va q kiriting. Sistema n, φ(n), ochiq va maxfiy kalitlarni hisoblaydi.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>P (tub son)</label>
+              <input type="number" id="kg-p" value="61" min="2" max="9999">
+            </div>
+            <div class="form-group">
+              <label>Q (tub son)</label>
+              <input type="number" id="kg-q" value="53" min="2" max="9999">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem">
+            <label>E (ochiq ko'rsatkich, ixtiyoriy)</label>
+            <input type="number" id="kg-e" value="17" min="3" max="9999">
+          </div>
+
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="calc-btn" onclick="generateKeys()">Kalitlarni Yaratish</button>
+            <button class="calc-btn secondary" onclick="randomPQ()">Tasodifiy p, q</button>
+          </div>
+          <div id="kg-error" class="error-msg"></div>
+
+          <div class="result-panel" id="kg-result">
+            <div class="result-line"><span class="key">n = p × q</span><span class="val" id="r-n">—</span></div>
+            <div class="result-line"><span class="key">φ(n) = (p-1)(q-1)</span><span class="val" id="r-phi">—</span></div>
+            <div class="result-line"><span class="key">Ochiq kalit (n, e)</span><span class="val" id="r-pub">—</span></div>
+            <div class="result-line"><span class="key">Maxfiy kalit (n, d)</span><span class="val" id="r-priv">—</span></div>
+            <div class="result-line"><span class="key">Tekshiruv: e × d mod φ(n)</span><span class="val" id="r-check">—</span></div>
+          </div>
+
+          <div class="step-log" id="kg-log" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ENCRYPT -->
+      <div class="calc-section" id="sec-encrypt">
+        <div class="calc-card">
+          <h3>Shifrlash va Deshifrlash</h3>
+          <p style="font-size:0.875rem;color:var(--text2);margin-bottom:1.5rem">Kalit yaratganingizdan so'ng xabarni shifrlang va deshifrlang.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>n (RSA moduli)</label>
+              <input type="number" id="enc-n" value="3233">
+            </div>
+            <div class="form-group">
+              <label>e (ochiq ko'rsatkich)</label>
+              <input type="number" id="enc-e" value="17">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>d (maxfiy ko'rsatkich)</label>
+              <input type="number" id="enc-d" value="2753">
+            </div>
+            <div class="form-group">
+              <label>M (xabar, 0 ≤ M &lt; n)</label>
+              <input type="number" id="enc-m" value="65">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="calc-btn" onclick="encryptMsg()">Shifrlash</button>
+            <button class="calc-btn secondary" onclick="decryptMsg()">Deshifrlash</button>
+          </div>
+          <div id="enc-error" class="error-msg"></div>
+
+          <div class="result-panel" id="enc-result">
+            <div class="result-line"><span class="key">Shifrlangan: C = M^e (mod n)</span><span class="val" id="r-cipher">—</span></div>
+            <div class="result-line"><span class="key">Deshifrlangan: M = C^d (mod n)</span><span class="val" id="r-plain">—</span></div>
+            <div class="result-line"><span class="key">To'g'rilik tekshiruvi</span><span class="val" id="r-verify">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACTORIZATION -->
+      <div class="calc-section" id="sec-factor">
+        <div class="calc-card">
+          <h3>Faktorizatsiya Algoritmlari</h3>
+          <p style="font-size:0.875rem;color:var(--text2);margin-bottom:1.5rem">n sonini tub ko'paytuvchilariga ajratish. Kichik sonlar bilan sinab ko'ring.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>n (faktorizatsiya qilish uchun)</label>
+              <input type="number" id="fac-n" value="8051" min="4">
+            </div>
+            <div class="form-group">
+              <label>Algoritm</label>
+              <select id="fac-algo">
+                <option value="trial">Trial Division</option>
+                <option value="fermat">Fermat Usuli</option>
+                <option value="pollard" selected>Pollard ρ</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="factorize()">Faktorizatsiya Qilish</button>
+          <div id="fac-error" class="error-msg"></div>
+
+          <div class="result-panel" id="fac-result">
+            <div class="result-line"><span class="key">Natija</span><span class="val" id="r-factors">—</span></div>
+            <div class="result-line"><span class="key">Iteratsiyalar soni</span><span class="val" id="r-iters">—</span></div>
+            <div class="result-line"><span class="key">Tekshiruv</span><span class="val" id="r-fcheck">—</span></div>
+          </div>
+
+          <div class="step-log" id="fac-log" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- MATH -->
+      <div class="calc-section" id="sec-math">
+        <div class="calc-card">
+          <h3>Matematik Amallar</h3>
+          <div style="display:grid;gap:2rem">
+            <!-- GCD -->
+            <div>
+              <h4 style="font-size:1rem;color:var(--text);margin-bottom:1rem">EKUB (GCD) Hisoblash</h4>
+              <div class="form-row">
+                <div class="form-group"><label>a</label><input type="number" id="gcd-a" value="3120"></div>
+                <div class="form-group"><label>b</label><input type="number" id="gcd-b" value="17"></div>
+              </div>
+              <button class="calc-btn" onclick="calcGcd()">EKUB Hisoblash</button>
+              <div id="gcd-result" style="margin-top:1rem;font-family:var(--font-mono);color:var(--accent);font-size:0.9rem"></div>
+            </div>
+
+            <!-- Mod inverse -->
+            <div>
+              <h4 style="font-size:1rem;color:var(--text);margin-bottom:1rem">Modul Bo'yicha Teskari Son</h4>
+              <div class="form-row">
+                <div class="form-group"><label>a</label><input type="number" id="inv-a" value="17"></div>
+                <div class="form-group"><label>m (modul)</label><input type="number" id="inv-m" value="3120"></div>
+              </div>
+              <button class="calc-btn" onclick="calcInverse()">a⁻¹ (mod m) Hisoblash</button>
+              <div id="inv-result" style="margin-top:1rem;font-family:var(--font-mono);color:var(--accent);font-size:0.9rem"></div>
+            </div>
+
+            <!-- Power mod -->
+            <div>
+              <h4 style="font-size:1rem;color:var(--text);margin-bottom:1rem">Tez Darajaga Ko'tarish</h4>
+              <div class="form-row">
+                <div class="form-group"><label>base</label><input type="number" id="pm-b" value="65"></div>
+                <div class="form-group"><label>exponent</label><input type="number" id="pm-e" value="17"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem"><label>modulus</label><input type="number" id="pm-m" value="3233"></div>
+              <button class="calc-btn" onclick="calcPowerMod()">base^exp (mod m)</button>
+              <div id="pm-result" style="margin-top:1rem;font-family:var(--font-mono);color:var(--accent);font-size:0.9rem"></div>
+            </div>
+
+            <!-- Prime check -->
+            <div>
+              <h4 style="font-size:1rem;color:var(--text);margin-bottom:1rem">Tub Son Tekshiruvi</h4>
+              <div class="form-group" style="max-width:300px"><label>n</label><input type="number" id="prime-n" value="61"></div>
+              <button class="calc-btn" style="margin-top:0.5rem" onclick="checkPrime()">Tub Sonmi?</button>
+              <div id="prime-result" style="margin-top:1rem;font-family:var(--font-mono);font-size:0.9rem"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 RSA Study · Bitiruv ishi loyihasi · Nurjanov J.Sh.</span>
+        <a href="../index.html" style="color:#00e5ff;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.8rem">← Bosh sahifaga</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // ===== TAB SWITCHING =====
+    function switchCalc(name) {
+      document.querySelectorAll('.calc-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ===== MATH UTILS =====
+    function gcd(a, b) {
+      while (b > 0n) { [a, b] = [b, a % b]; }
+      return a;
+    }
+
+    function extGcd(a, b) {
+      if (b === 0n) return [a, 1n, 0n];
+      const [g, x, y] = extGcd(b, a % b);
+      return [g, y, x - (a / b) * y];
+    }
+
+    function modInverse(e, phi) {
+      const [g, x] = extGcd(e, phi);
+      if (g !== 1n) return null;
+      return ((x % phi) + phi) % phi;
+    }
+
+    function powerMod(base, exp, mod) {
+      let result = 1n;
+      base = base % mod;
+      while (exp > 0n) {
+        if (exp % 2n === 1n) result = (result * base) % mod;
+        exp = exp >> 1n;
+        base = (base * base) % mod;
+      }
+      return result;
+    }
+
+    function isPrime(n) {
+      if (n < 2n) return false;
+      if (n === 2n) return true;
+      if (n % 2n === 0n) return false;
+      for (let i = 3n; i * i <= n; i += 2n) {
+        if (n % i === 0n) return false;
+      }
+      return true;
+    }
+
+    // ===== KEY GENERATION =====
+    function generateKeys() {
+      const err = document.getElementById('kg-error');
+      err.textContent = '';
+      try {
+        let p = BigInt(document.getElementById('kg-p').value);
+        let q = BigInt(document.getElementById('kg-q').value);
+        let e = BigInt(document.getElementById('kg-e').value);
+
+        if (!isPrime(p)) { err.textContent = 'Xato: p tub son emas!'; return; }
+        if (!isPrime(q)) { err.textContent = 'Xato: q tub son emas!'; return; }
+        if (p === q) { err.textContent = 'Xato: p ≠ q bo\'lishi kerak!'; return; }
+
+        const n = p * q;
+        const phi = (p - 1n) * (q - 1n);
+
+        if (e <= 1n || e >= phi) { err.textContent = 'Xato: 1 < e < φ(n) bo\'lishi kerak!'; return; }
+        if (gcd(e, phi) !== 1n) { err.textContent = 'Xato: EKUB(e, φ(n)) = 1 bo\'lishi kerak!'; return; }
+
+        const d = modInverse(e, phi);
+        const check = (e * d) % phi;
+
+        document.getElementById('r-n').textContent = n.toString();
+        document.getElementById('r-phi').textContent = phi.toString();
+        document.getElementById('r-pub').textContent = `(${n}, ${e})`;
+        document.getElementById('r-priv').textContent = `(${n}, ${d})`;
+        document.getElementById('r-check').textContent = check.toString() + (check === 1n ? ' ✓' : ' ✗');
+
+        document.getElementById('kg-result').classList.add('active');
+
+        // Log
+        const log = document.getElementById('kg-log');
+        log.style.display = 'block';
+        log.innerHTML = `
+          <div class="step">➤ n = ${p} × ${q} = <span>${n}</span></div>
+          <div class="step">➤ φ(n) = (${p}-1)(${q}-1) = ${p-1n} × ${q-1n} = <span>${phi}</span></div>
+          <div class="step">➤ EKUB(${e}, ${phi}) = <span>${gcd(e, phi)}</span> ✓</div>
+          <div class="step">➤ d = ${e}⁻¹ (mod ${phi}) = <span>${d}</span></div>
+          <div class="step">➤ Tekshiruv: ${e} × ${d} = ${e*d} ≡ <span>${check}</span> (mod ${phi})</div>
+        `;
+
+        // Auto-fill encrypt tab
+        document.getElementById('enc-n').value = n.toString();
+        document.getElementById('enc-e').value = e.toString();
+        document.getElementById('enc-d').value = d.toString();
+      } catch(ex) {
+        err.textContent = 'Xato: ' + ex.message;
+      }
+    }
+
+    function randomPQ() {
+      const smallPrimes = [11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113];
+      let p = smallPrimes[Math.floor(Math.random() * smallPrimes.length)];
+      let q;
+      do { q = smallPrimes[Math.floor(Math.random() * smallPrimes.length)]; } while (q === p);
+      document.getElementById('kg-p').value = p;
+      document.getElementById('kg-q').value = q;
+    }
+
+    // ===== ENCRYPT/DECRYPT =====
+    function encryptMsg() {
+      const err = document.getElementById('enc-error');
+      err.textContent = '';
+      try {
+        const n = BigInt(document.getElementById('enc-n').value);
+        const e = BigInt(document.getElementById('enc-e').value);
+        const m = BigInt(document.getElementById('enc-m').value);
+        if (m >= n) { err.textContent = 'Xato: M < n bo\'lishi kerak!'; return; }
+        const c = powerMod(m, e, n);
+        document.getElementById('r-cipher').textContent = c.toString();
+        document.getElementById('r-plain').textContent = '— (deshifrlang)';
+        document.getElementById('r-verify').textContent = '—';
+        document.getElementById('enc-result').classList.add('active');
+        document.getElementById('enc-m').dataset.cipher = c.toString();
+      } catch(ex) { err.textContent = 'Xato: ' + ex.message; }
+    }
+
+    function decryptMsg() {
+      const err = document.getElementById('enc-error');
+      err.textContent = '';
+      try {
+        const n = BigInt(document.getElementById('enc-n').value);
+        const d = BigInt(document.getElementById('enc-d').value);
+        const cipherEl = document.getElementById('r-cipher');
+        const m = BigInt(document.getElementById('enc-m').value);
+        const cStr = document.getElementById('enc-m').dataset.cipher;
+        if (!cStr) { err.textContent = 'Avval shifrlang!'; return; }
+        const c = BigInt(cStr);
+        const decrypted = powerMod(c, d, n);
+        document.getElementById('r-plain').textContent = decrypted.toString();
+        document.getElementById('r-verify').textContent = decrypted === m ? '✓ Muvaffaqiyatli!' : '✗ Mos kelmadi';
+        document.getElementById('r-verify').style.color = decrypted === m ? '#22d3ee' : '#ef4444';
+        document.getElementById('enc-result').classList.add('active');
+      } catch(ex) { err.textContent = 'Xato: ' + ex.message; }
+    }
+
+    // ===== FACTORIZATION =====
+    function factorize() {
+      const err = document.getElementById('fac-error');
+      err.textContent = '';
+      const n = parseInt(document.getElementById('fac-n').value);
+      const algo = document.getElementById('fac-algo').value;
+      const log = document.getElementById('fac-log');
+      let steps = [];
+
+      if (n < 4) { err.textContent = 'n ≥ 4 bo\'lishi kerak!'; return; }
+
+      let p = null, iters = 0;
+
+      if (algo === 'trial') {
+        let nn = n;
+        for (let d = 2; d * d <= nn; d++) {
+          iters++;
+          steps.push(`d=${d}: ${nn} mod ${d} = ${nn % d}`);
+          if (nn % d === 0) {
+            p = d;
+            break;
+          }
+        }
+      } else if (algo === 'fermat') {
+        let a = Math.ceil(Math.sqrt(n));
+        for (let i = 0; i < 10000; i++) {
+          iters++;
+          const b2 = a * a - n;
+          const b = Math.sqrt(b2);
+          steps.push(`a=${a}, b²=${b2}, b≈${b.toFixed(2)} — ${Number.isInteger(b) ? 'To\'liq kvadrat!' : 'Yo\'q'}`);
+          if (Number.isInteger(b) && b > 0) {
+            p = a - b;
+            break;
+          }
+          a++;
+        }
+      } else if (algo === 'pollard') {
+        let x = 2n, y = 2n, d = 1n;
+        const nn = BigInt(n);
+        const f = (x) => (x * x + 1n) % nn;
+        while (d === 1n && iters < 10000) {
+          x = f(x);
+          y = f(f(y));
+          d = gcd(x > y ? x - y : y - x, nn);
+          iters++;
+          steps.push(`x=${x}, y=${y}, d=${d}`);
+        }
+        if (d !== nn && d !== 1n) p = Number(d);
+      }
+
+      if (p && p > 1 && n % p === 0) {
+        const q = n / p;
+        document.getElementById('r-factors').textContent = `${n} = ${p} × ${q}`;
+        document.getElementById('r-iters').textContent = iters.toString();
+        document.getElementById('r-fcheck').textContent = `${p} × ${q} = ${p * q} ${p * q === n ? '✓' : '✗'}`;
+        document.getElementById('fac-result').classList.add('active');
+        log.style.display = 'block';
+        log.innerHTML = steps.slice(0, 20).map(s => `<div class="step">${s}</div>`).join('');
+        if (steps.length > 20) log.innerHTML += `<div class="step" style="color:#4d5a66">... va yana ${steps.length - 20} ta qadam</div>`;
+      } else {
+        err.textContent = 'Faktorizatsiya topilmadi. Kichikroq yoki murakkabli son kiriting.';
+      }
+    }
+
+    // ===== MATH TOOLS =====
+    function calcGcd() {
+      const a = BigInt(document.getElementById('gcd-a').value);
+      const b = BigInt(document.getElementById('gcd-b').value);
+      const g = gcd(a, b);
+      document.getElementById('gcd-result').textContent = `EKUB(${a}, ${b}) = ${g}`;
+    }
+
+    function calcInverse() {
+      try {
+        const a = BigInt(document.getElementById('inv-a').value);
+        const m = BigInt(document.getElementById('inv-m').value);
+        const inv = modInverse(a, m);
+        const el = document.getElementById('inv-result');
+        if (inv === null) {
+          el.textContent = `${a}⁻¹ (mod ${m}) mavjud emas — EKUB(${a}, ${m}) ≠ 1`;
+          el.style.color = '#ef4444';
+        } else {
+          el.textContent = `${a}⁻¹ (mod ${m}) = ${inv}`;
+          el.style.color = '#00e5ff';
+        }
+      } catch(e) {}
+    }
+
+    function calcPowerMod() {
+      const b = BigInt(document.getElementById('pm-b').value);
+      const e = BigInt(document.getElementById('pm-e').value);
+      const m = BigInt(document.getElementById('pm-m').value);
+      const r = powerMod(b, e, m);
+      document.getElementById('pm-result').textContent = `${b}^${e} (mod ${m}) = ${r}`;
+    }
+
+    function checkPrime() {
+      const n = BigInt(document.getElementById('prime-n').value);
+      const result = isPrime(n);
+      const el = document.getElementById('prime-result');
+      el.textContent = result ? `${n} — TUB SON ✓` : `${n} — TUB SON EMAS ✗`;
+      el.style.color = result ? '#22d3ee' : '#ef4444';
+    }
+  </script>
+</body>
+</html>

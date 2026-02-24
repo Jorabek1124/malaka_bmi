@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedagogik Metodika — RSA Study</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    .method-tabs { display:flex; gap:0; border-bottom:2px solid rgba(255,255,255,0.07); margin-bottom:2rem; }
+    .method-tab {
+      padding:0.9rem 1.8rem;
+      background:none;
+      border:none;
+      color:var(--text2);
+      font-family:var(--font-body);
+      font-size:0.9rem;
+      cursor:pointer;
+      border-bottom:2px solid transparent;
+      margin-bottom:-2px;
+      transition:var(--trans);
+    }
+    .method-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .method-tab:hover { color:var(--text); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+    .bloom-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1rem;
+      margin:1.5rem 0;
+    }
+    .bloom-cell {
+      background:var(--bg3);
+      border:1px solid var(--border);
+      border-radius:var(--radius-sm);
+      padding:1rem;
+      text-align:center;
+    }
+    .bloom-cell .bloom-level {
+      font-size:0.7rem;
+      font-family:var(--font-mono);
+      color:var(--text3);
+      margin-bottom:0.3rem;
+      letter-spacing:0.1em;
+    }
+    .bloom-cell .bloom-name {
+      font-weight:600;
+      color:var(--text);
+      font-size:0.9rem;
+      margin-bottom:0.4rem;
+    }
+    .bloom-cell .bloom-example {
+      font-size:0.78rem;
+      color:var(--text2);
+    }
+    .bloom-cell:nth-child(1) { border-top:2px solid #ef4444; }
+    .bloom-cell:nth-child(2) { border-top:2px solid #f59e0b; }
+    .bloom-cell:nth-child(3) { border-top:2px solid #84cc16; }
+    .bloom-cell:nth-child(4) { border-top:2px solid #22d3ee; }
+    .bloom-cell:nth-child(5) { border-top:2px solid #7c3aed; }
+    .bloom-cell:nth-child(6) { border-top:2px solid #00e5ff; }
+
+    .results-bar {
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      margin:0.75rem 0;
+    }
+    .results-bar .label { font-size:0.82rem; color:var(--text2); min-width:200px; }
+    .results-bar .bar-track { flex:1; background:rgba(255,255,255,0.06); border-radius:4px; height:10px; overflow:hidden; }
+    .results-bar .bar-fill { height:100%; border-radius:4px; transition:width 1s ease; }
+    .results-bar .value { font-family:var(--font-mono); font-size:0.82rem; color:var(--accent); min-width:3rem; text-align:right; }
+
+    .week-row {
+      display:grid;
+      grid-template-columns:80px 1fr 1fr 2fr;
+      gap:1rem;
+      padding:0.75rem 1rem;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      font-size:0.82rem;
+    }
+    .week-row:hover { background:rgba(255,255,255,0.02); }
+    .week-row .w-week { font-family:var(--font-mono); color:var(--accent); }
+    .week-row .w-method { color:var(--text); font-weight:500; }
+    .week-row .w-topic { color:var(--text2); }
+    .week-row .w-task { color:var(--text3); font-size:0.75rem; }
+    .week-header { background:var(--bg3); border-radius:6px 6px 0 0; }
+    .week-header div { color:var(--text3); font-size:0.7rem; font-family:var(--font-mono); letter-spacing:0.1em; }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-brand">
+      <span class="nav-cipher">01110010</span>
+      <span class="nav-title">RSA<span class="nav-accent">·</span>STUDY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+      <li><a href="rsa-asoslar.html" class="nav-link">RSA Asoslari</a></li>
+      <li><a href="faktorizatsiya.html" class="nav-link">Faktorizatsiya</a></li>
+      <li><a href="pedagogika.html" class="nav-link active">Pedagogika</a></li>
+      <li><a href="interaktiv.html" class="nav-link">Interaktiv</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb"><a href="../index.html">Bosh sahifa</a> / Pedagogik Metodika</div>
+      <h1 class="page-title">Faktorizatsiyani O'qitish<br>Pedagogik Metodikasi</h1>
+      <p class="page-subtitle">PBL, Flipped Classroom va Loyiha metodi — kriptografiya fanini zamonaviy yondashuvlar bilan o'qitish</p>
+    </div>
+  </section>
+
+  <!-- Bloom taksonomiyasi -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Bloom Taksonomiyasi va Faktorizatsiya</h2>
+      <p class="prose">Faktorizatsiya usullarini o'qitishda Bloom taksonomiyasining barcha 6 darajasi qo'llanilishi kerak — bilishdan baholashgacha.</p>
+
+      <div class="bloom-grid">
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 1</div>
+          <div class="bloom-name">Bilish</div>
+          <div class="bloom-example">Tub son ta'rifi, EKUB formulasi</div>
+        </div>
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 2</div>
+          <div class="bloom-name">Tushunish</div>
+          <div class="bloom-example">Fermat usulining algebraik asosini tushuntirish</div>
+        </div>
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 3</div>
+          <div class="bloom-name">Qo'llanish</div>
+          <div class="bloom-example">Berilgan n uchun Pollard ρ qo'llash</div>
+        </div>
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 4</div>
+          <div class="bloom-name">Tahlil</div>
+          <div class="bloom-example">Usullar murakkabligini taqqoslash</div>
+        </div>
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 5</div>
+          <div class="bloom-name">Sintez</div>
+          <div class="bloom-example">Aralash faktorizatsiya strategiyasi</div>
+        </div>
+        <div class="bloom-cell">
+          <div class="bloom-level">DARAJA 6</div>
+          <div class="bloom-name">Baholash</div>
+          <div class="bloom-example">Berilgan n uchun optimal usulni asoslash</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 metod tab -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">Uch Asosiy Pedagogik Metod</h2>
+
+      <div class="method-tabs">
+        <button class="method-tab active" onclick="showTab('pbl')">📋 PBL</button>
+        <button class="method-tab" onclick="showTab('flipped')">🔄 Flipped Classroom</button>
+        <button class="method-tab" onclick="showTab('project')">⚙️ Loyiha Metodi</button>
+      </div>
+
+      <!-- PBL -->
+      <div class="tab-content active" id="tab-pbl">
+        <div class="highlight-box">
+          <strong>Muammoga Asoslangan O'qitish (Problem-Based Learning)</strong><br>
+          1969-yilda McMaster universiteti tibbiyot fakultetida Howard Barrows tomonidan ishlab chiqilgan. Talabalar yangi bilimlarni haqiqiy muammolarni yechish orqali o'zlaydilar.
+        </div>
+
+        <h3 class="content-h3">PBL ning 5 Asosiy Tamoyili</h3>
+        <ul style="list-style:none;display:grid;gap:0.7rem;margin-bottom:2rem">
+          <li style="display:flex;gap:0.8rem"><span style="color:#00e5ff;min-width:1.5rem">1.</span><span style="color:#8b97a4;font-size:0.9rem"><strong style="color:#e8edf2">Muammo markazida turadi</strong> — dars muammo bilan boshlanadi, tushuntirish bilan emas</span></li>
+          <li style="display:flex;gap:0.8rem"><span style="color:#00e5ff;min-width:1.5rem">2.</span><span style="color:#8b97a4;font-size:0.9rem"><strong style="color:#e8edf2">Talaba faol ishtirokchi</strong> — o'qituvchi yo'llovchi (facilitator), ma'ruzachi emas</span></li>
+          <li style="display:flex;gap:0.8rem"><span style="color:#00e5ff;min-width:1.5rem">3.</span><span style="color:#8b97a4;font-size:0.9rem"><strong style="color:#e8edf2">Jamoaviy ish</strong> — kichik guruhlar (3-5 kishi) birgalikda muammoni yechadi</span></li>
+          <li style="display:flex;gap:0.8rem"><span style="color:#00e5ff;min-width:1.5rem">4.</span><span style="color:#8b97a4;font-size:0.9rem"><strong style="color:#e8edf2">Refleksiya</strong> — jarayon va natijalar muhokama qilinadi</span></li>
+          <li style="display:flex;gap:0.8rem"><span style="color:#00e5ff;min-width:1.5rem">5.</span><span style="color:#8b97a4;font-size:0.9rem"><strong style="color:#e8edf2">O'z-o'zini boshqarish</strong> — talaba o'z o'rganish jarayonini boshqaradi</span></li>
+        </ul>
+
+        <h3 class="content-h3">PBL Sessiyasi 6 Bosqichi (80 daqiqa)</h3>
+        <div style="display:grid;gap:0;border:1px solid rgba(255,255,255,0.07);border-radius:8px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;background:rgba(255,255,255,0.03)">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text3)">#</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text3)">BOSQICH</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text3)">VAQT</div>
+          </div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">1</div><div><strong style="font-size:0.9rem">Muammoni taqdim etish</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Real kriptografik stsenariy (eski RSA kaliti, kichik n)</div></div><div style="color:#f59e0b;font-size:0.8rem">5 daq</div></div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">2</div><div><strong style="font-size:0.9rem">Muammoni aniqlash</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Guruh nima biladi va nimani bilishi kerakligini ro'yxatga oladi</div></div><div style="color:#f59e0b;font-size:0.8rem">10 daq</div></div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">3</div><div><strong style="font-size:0.9rem">Gipotezalar</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Qaysi faktorizatsiya usuli qo'llanilishi mumkin? Taxminlar tuziladi</div></div><div style="color:#f59e0b;font-size:0.8rem">10 daq</div></div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">4</div><div><strong style="font-size:0.9rem">Mustaqil tadqiqot</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Har a'zo o'z yo'nalishini o'rganadi: murakkablik, algoritm, implementatsiya</div></div><div style="color:#f59e0b;font-size:0.8rem">20 daq</div></div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">5</div><div><strong style="font-size:0.9rem">Guruh muhokamasi</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Natijalar birlashtiriladi, yechim kelishiladi, hisoblash bajariladi</div></div><div style="color:#f59e0b;font-size:0.8rem">20 daq</div></div>
+          <div style="display:grid;grid-template-columns:2rem 1fr 5rem;gap:1rem;padding:0.8rem 1.2rem;border-top:1px solid rgba(255,255,255,0.05)"><div style="color:#00e5ff;font-family:var(--font-mono);font-size:0.8rem">6</div><div><strong style="font-size:0.9rem">Taqdimot va refleksiya</strong><div style="font-size:0.8rem;color:#8b97a4;margin-top:0.2rem">Yechim taqdim etiladi, alternativlar muhokama qilinadi</div></div><div style="color:#f59e0b;font-size:0.8rem">15 daq</div></div>
+        </div>
+
+        <h3 class="content-h3">PBL Samaradorligi (Normalized Gain)</h3>
+        <div style="margin:1.5rem 0">
+          <div class="results-bar">
+            <div class="label">An'naviy ma'ruza</div>
+            <div class="bar-track"><div class="bar-fill" style="width:23%;background:#4d5a66"></div></div>
+            <div class="value">g ≈ 0.23</div>
+          </div>
+          <div class="results-bar">
+            <div class="label">PBL metodi</div>
+            <div class="bar-track"><div class="bar-fill" style="width:48%;background:#7c3aed"></div></div>
+            <div class="value">g ≈ 0.48</div>
+          </div>
+          <div class="results-bar">
+            <div class="label">PBL + Amaliy dasturlash</div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;background:#00e5ff"></div></div>
+            <div class="value">g ≈ 0.62</div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem;color:#4d5a66;font-family:var(--font-mono)">Manba: Prince (2004), Hake (1998) tadqiqotlari asosida</p>
+      </div>
+
+      <!-- Flipped -->
+      <div class="tab-content" id="tab-flipped">
+        <div class="highlight-box">
+          <strong>Flipped Classroom (Teskari Sinf)</strong><br>
+          Jonathan Bergmann va Aaron Sams (2007). An'anaviy yondashuv teskari qilinadi: nazariya uyda (video), amaliyot darsda.
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>An'naviy Model</h4>
+            <ul style="font-size:0.85rem;color:#8b97a4;list-style:none;gap:0.5rem;display:grid;margin-top:0.5rem">
+              <li>📺 Darsda: passiv tinglash (70%)</li>
+              <li>📝 Uyda: mustaqil masala (yordam yo'q)</li>
+              <li>👨‍🏫 O'qituvchi: bilim tarqatuvchi</li>
+            </ul>
+          </div>
+          <div class="info-card" style="border-color:rgba(0,229,255,0.2)">
+            <h4 style="color:#00e5ff">Flipped Classroom</h4>
+            <ul style="font-size:0.85rem;color:#8b97a4;list-style:none;gap:0.5rem;display:grid;margin-top:0.5rem">
+              <li>🎥 Uyda: video material (o'z tezligida)</li>
+              <li>⚡ Darsda: faol amaliyot (80%)</li>
+              <li>🧭 O'qituvchi: yo'llovchi, murabbiy</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="content-h3">Pollard ρ mavzusi uchun Flipped Classroom rejasi</h3>
+        <div style="display:grid;gap:1rem;margin:1.5rem 0">
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start;padding:1.2rem;background:var(--bg3);border-radius:8px">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:#7c3aed;font-weight:700">PRE-CLASS<br><span style="color:#4d5a66;font-weight:400">20 daqiqa</span></div>
+            <div>
+              <div style="font-weight:600;margin-bottom:0.3rem">Video dars: Floyd tsikl algoritmi</div>
+              <div style="font-size:0.85rem;color:#8b97a4">f(x) = x²+c ketma-ketligi · EKUB hisoblash · 3-5 nazorat savoli</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start;padding:1.2rem;background:var(--bg3);border-radius:8px">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:#00e5ff;font-weight:700">IN-CLASS<br><span style="color:#4d5a66;font-weight:400">45 daqiqa</span></div>
+            <div>
+              <div style="font-weight:600;margin-bottom:0.3rem">Guruh ishi: n=8051 uchun Pollard ρ</div>
+              <div style="font-size:0.85rem;color:#8b97a4">Uy vazifasi muhokamasi (10 min) · Guruh ishi (25 min) · Taqdimot (10 min)</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start;padding:1.2rem;background:var(--bg3);border-radius:8px">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:#f59e0b;font-weight:700">POST-CLASS<br><span style="color:#4d5a66;font-weight:400">30 daqiqa</span></div>
+            <div>
+              <div style="font-weight:600;margin-bottom:0.3rem">Mustaqil: n=10403 uchun qo'llash</div>
+              <div style="font-size:0.85rem;color:#8b97a4">Keyingi video: Pollard p−1 usuli · Mustahkamlash misollari</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Samaradorlik:</strong> Flipped Classroom dan foydalanilganda o'rtacha baho +6.7%, qatnashuv +23%, va 78% talabalar ushbu usulni afzal ko'rgan (Yonez va boshq., 2014).
+        </div>
+      </div>
+
+      <!-- Project -->
+      <div class="tab-content" id="tab-project">
+        <div class="highlight-box">
+          <strong>Loyiha Metodi (Project-Based Learning)</strong><br>
+          William Heard Kilpatrick (1918). Talabalar haqiqiy, murakkab loyiha ustida ishlash orqali o'qiydilar. Kurs oxirida barcha bilimlarni birlashtiradi.
+        </div>
+
+        <h3 class="content-h3">3 ta Loyiha Varianti</h3>
+        <div style="display:grid;gap:1rem;margin:1.5rem 0">
+          <div class="info-card">
+            <h4>Variant 1: Qiyosiy Tahlil</h4>
+            <p>Kamida 3 faktorizatsiya usulini Python da amalga oshiring. 50 ta tasodifiy n uchun ishlash vaqtini o'lchab, log-log grafigida tasvirlang. Murakkablik nazariyasiga muvofiqligini asoslang.</p>
+          </div>
+          <div class="info-card" style="border-color:rgba(124,58,237,0.3)">
+            <h4 style="color:#7c3aed">Variant 2: RSA Kriptotahlil</h4>
+            <p>64-bitli RSA kalitini Pollard ρ bilan faktorizatsiya qiling. Maxfiy kalitni tiklang va shifrlangan xabarni deshifrlashni namoyish eting.</p>
+          </div>
+          <div class="info-card" style="border-color:rgba(245,158,11,0.3)">
+            <h4 style="color:#f59e0b">Variant 3: Xavfsizlik Auditi</h4>
+            <p>Turli RSA kalit uzunliklari (256-1024 bit) uchun faktorizatsiya vaqtini o'lchang va yirik kalitlar uchun ekstrapolyatsiya qiling.</p>
+          </div>
+        </div>
+
+        <h3 class="content-h3">Tajriba-Sinov Natijalari</h3>
+        <table class="data-table">
+          <thead><tr><th>Ko'rsatkich</th><th>An'naviy (n=16)</th><th>PjBL (n=14)</th><th>Farq</th></tr></thead>
+          <tbody>
+            <tr><td>O'rtacha yakuniy baho</td><td>67.8</td><td class="code">81.4</td><td style="color:#00e5ff">+13.6 ball</td></tr>
+            <tr><td>Algoritmni to'g'ri kodlaganlar</td><td>6/16 (37.5%)</td><td class="code">12/14 (85.7%)</td><td style="color:#00e5ff">+48.2%</td></tr>
+            <tr><td>Murakkablik tahlili to'g'ri</td><td>4/16 (25.0%)</td><td class="code">10/14 (71.4%)</td><td style="color:#00e5ff">+46.4%</td></tr>
+            <tr><td>3 oylik bilimni saqlash</td><td>49.1%</td><td class="code">74.2%</td><td style="color:#00e5ff">+25.1%</td></tr>
+            <tr><td>Cohen's d (ta'sir darajasi)</td><td>—</td><td class="code">1.56</td><td style="color:#00e5ff">Juda katta</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box" style="margin-top:1.5rem">
+          <strong>Cohen's d = 1.56</strong> — pedagogika sohasida "juda katta ta'sir" (d > 0.8 katta, d > 1.2 juda katta). Loyiha metodining faktorizatsiya o'qitishdagi yuqori samaradorligi miqdoriy tasdiqlandi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 haftalik jadval -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="content-h2">12 Haftalik Integratsiyalashgan Jadval</h2>
+
+      <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden">
+        <div class="week-row week-header">
+          <div>HAFTA</div>
+          <div>MAVZU</div>
+          <div>METOD</div>
+          <div>FAOLIYAT</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">1-2</div>
+          <div class="w-topic">Modul arifmetikasi, EKUB, Eyler funksiyasi</div>
+          <div class="w-method">Flipped</div>
+          <div class="w-task">Video + darsda masalalar, Evklid algoritmi</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">3</div>
+          <div class="w-topic">Trial Division va Fermat usuli</div>
+          <div class="w-method">Flipped</div>
+          <div class="w-task">Taqqoslash jadvali, murakkablik tahlili</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">4</div>
+          <div class="w-topic">Pollard ρ usuli</div>
+          <div class="w-method">Flipped + PBL</div>
+          <div class="w-task">Floyd tsikl video → n=8051 PBL mini sessiya</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">5-6</div>
+          <div class="w-topic">Pollard p−1, ECM kirish</div>
+          <div class="w-method">Flipped</div>
+          <div class="w-task">Silliq sonlar, elliptik egri chiziqlar asoslari</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">7-8</div>
+          <div class="w-topic">PBL Stsenariy 1: Eski server</div>
+          <div class="w-method" style="color:#7c3aed">PBL</div>
+          <div class="w-task">To'liq PBL sessiyasi (80 min) + yozma hisobot</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">9-10</div>
+          <div class="w-topic">PBL Stsenariylar 2, 3</div>
+          <div class="w-method" style="color:#7c3aed">PBL</div>
+          <div class="w-task">Silliq kalit, Mersenn soni — taqdimot</div>
+        </div>
+        <div class="week-row">
+          <div class="w-week">11-12</div>
+          <div class="w-topic">Kurs loyihasi</div>
+          <div class="w-method" style="color:#f59e0b">Loyiha</div>
+          <div class="w-task">Kod yozish, benchmark, taqdimot va muhokama</div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem">
+        <a href="interaktiv.html" class="btn btn-primary">Interaktiv Demo →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 RSA Study · Bitiruv ishi loyihasi · Nurjanov J.Sh.</span>
+        <a href="../index.html" style="color:#00e5ff;text-decoration:none;font-family:'Space Mono',monospace;font-size:0.8rem">← Bosh sahifaga</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function showTab(name) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
